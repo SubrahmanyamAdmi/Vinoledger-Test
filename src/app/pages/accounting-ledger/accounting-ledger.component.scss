@@ -1,8 +1,8 @@
 :host { display: block; color: var(--vl-text-primary); font-family: 'Inter', sans-serif; }
-.accounting-page { min-height: 100vh; background: var(--vl-ivory); padding: 28px 0 48px; }
+.accounting-page { min-height: 100vh; background: var(--vl-ivory); padding: 20px 0 24px; }
 * { box-sizing: border-box; }
 
-.page-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
+.page-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
 .page-heading p { margin: 0; color: var(--vl-text-secondary); }
 .eyebrow { color: var(--vl-champagne); font-size: .72rem; font-weight: 800; letter-spacing: .15em; }
 h1, h2, h3 { margin: 8px 0; color: var(--vl-navy); font-family: 'Playfair Display', serif; }
@@ -55,7 +55,7 @@ tfoot td { background: var(--vl-ivory); font-weight: 800; border-bottom: 0; }
 .note.empty { text-align: center; padding: 18px 0; }
 
 @media screen and (max-width: 900px) {
-  .accounting-page { padding-top: 16px; padding-bottom: 110px; }
+  .accounting-page { padding-top: 16px; padding-bottom: 24px; }
   h2 { font-size: 1.3rem; line-height: 1.25; }
   .page-heading { flex-direction: column; }
   .panel-heading { flex-direction: column; align-items: flex-start; }

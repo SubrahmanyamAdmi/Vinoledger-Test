@@ -18,7 +18,7 @@
 
 .empty-state-dialog {
   width: min(440px, 100%);
-  padding: 30px;
+  padding: 18px;
   border: 1px solid #e3d7ca;
   border-radius: 14px;
   background: #fffdf8;
@@ -176,7 +176,7 @@
 .management-panel {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
 }
 
 .shop-selector-block {
@@ -218,7 +218,7 @@
 .calendar-row {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
-  gap: 34px;
+  gap: 18px;
   align-items: stretch;
 }
 
@@ -394,7 +394,7 @@
   background: #d9eef3;
   border-radius: 8px;
   padding: 18px 16px;
-  min-height: 110px;
+  min-height: 88px;
   border: 1px solid #c7dfe7;
 }
 

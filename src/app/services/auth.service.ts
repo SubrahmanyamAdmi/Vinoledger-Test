@@ -5,6 +5,7 @@ import {
   getAuth,
   reauthenticateWithCredential,
   signInWithEmailAndPassword,
+  sendPasswordResetEmail,
   signOut as firebaseSignOut,
   updatePassword as updateFirebasePassword,
   User as FirebaseUser,
@@ -12,7 +13,7 @@ import {
 import { collection, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc } from 'firebase/firestore';
 import { from, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
-import { LoginRequest, LoginResponse, User, UserRole } from '../models/auth.model';
+import { isUserRole, LoginRequest, LoginResponse, User, UserRole } from '../models/auth.model';
 import { UserService } from './user.service';
 import { environment } from '../../environments/environment';
 
@@ -93,6 +94,15 @@ export class AuthService {
     if (navigate) {
       this.router.navigate(['/login'], { replaceUrl: true });
     }
+  }
+
+  sendPasswordReset(email: string): Promise<void> {
+    const normalizedEmail = email.trim();
+    if (!normalizedEmail) {
+      return Promise.reject(new Error('Enter your email address to reset your password.'));
+    }
+
+    return sendPasswordResetEmail(this.auth, normalizedEmail);
   }
 
   private startIdleTracking() {
@@ -259,7 +269,6 @@ export class AuthService {
       id: credential.user.uid,
       email: credential.user.email ?? email,
     };
-    await this.userService.saveUserProfile(credential.user.uid, user);
 
     return { token: await credential.user.getIdToken(), user };
   }
@@ -301,8 +310,11 @@ export class AuthService {
     const profile = profileSnapshot.exists()
       ? { ...profileSnapshot.data(), id: profileSnapshot.id } as User
       : await this.userService.getUserByEmail(firebaseUser.email ?? '');
-    if (!profile?.role) {
+    if (!profile) {
       throw new Error('No VinoLedger user profile is linked to this Firebase account.');
+    }
+    if (!isUserRole(profile.role)) {
+      throw new Error('This VinoLedger account has an invalid role. Contact your administrator.');
     }
 
     return { ...profile, id: firebaseUser.uid, email: firebaseUser.email ?? profile.email };

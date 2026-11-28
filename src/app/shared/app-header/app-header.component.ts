@@ -37,10 +37,10 @@ import { IconComponent } from '../icon/icon.component';
       display: grid;
       grid-template-columns: minmax(190px, 0.9fr) minmax(220px, 1.35fr) minmax(180px, 0.9fr) auto;
       align-items: center;
-      gap: 20px;
+      gap: 16px;
       width: 100%;
-      height: 84px;
-      padding: 10px 28px;
+      height: 72px;
+      padding: 8px 24px;
       background: var(--vl-navy);
       color: var(--vl-white);
       box-shadow: 0 8px 24px rgba(11, 27, 51, 0.12);
@@ -55,8 +55,8 @@ import { IconComponent } from '../icon/icon.component';
     .brand-mark {
       display: grid;
       place-items: center;
-      width: 46px;
-      height: 46px;
+      width: 40px;
+      height: 40px;
       flex: none;
       border-radius: 10px;
       background: var(--vl-champagne);
@@ -73,7 +73,7 @@ import { IconComponent } from '../icon/icon.component';
     .shop-name {
       overflow: hidden;
       color: var(--vl-white);
-      font: 600 1.55rem/1.2 'Playfair Display', serif;
+      font: 600 1.35rem/1.2 'Playfair Display', serif;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
@@ -100,17 +100,17 @@ import { IconComponent } from '../icon/icon.component';
     @media (max-width: 900px) {
       .app-header {
         grid-template-columns: minmax(0, 1fr) auto;
-        grid-template-rows: 44px 38px;
+        grid-template-rows: 38px 38px;
         column-gap: 10px;
-        row-gap: 2px;
-        height: 100px;
-        padding: 7px 16px;
+        row-gap: 1px;
+        height: 92px;
+        padding: 7px 14px;
       }
       .product-brand { grid-column: 1; grid-row: 1; gap: 9px; }
-      .brand-mark { width: 38px; height: 38px; }
+      .brand-mark { width: 34px; height: 34px; }
       .brand-name { font-size: 1rem; }
       .shop-identity { grid-column: 1; grid-row: 2; }
-      .shop-name { font-size: 1.25rem; }
+      .shop-name { font-size: 1.15rem; }
       .account-identity { grid-column: 2; grid-row: 2; text-align: right; }
       .account-name { font-size: 0.76rem; }
       .account-detail { font-size: 0.64rem; }

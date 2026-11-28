@@ -39,21 +39,21 @@
             <td><input type="number" min="0" [(ngModel)]="row.prtDelivered" (ngModelChange)="update(row)"></td>
             <td class="calculated">{{ row.bottles }}</td>
             <td>
-              <button type="button" aria-label="Add another row for this brand" [disabled]="hasOpeningStockData" (click)="addRow(row)" [title]="hasOpeningStockData ? 'Opening stock already exists' : 'Add another row'" style="border:0;background:#c8cec8;color:#fff;border-radius:50%;width:28px;height:28px;font-size:1.1rem;line-height:1">+</button>
+              <button class="add-row-btn" type="button" aria-label="Add another row for this brand" [disabled]="hasOpeningStockData" (click)="addRow(row)" [title]="hasOpeningStockData ? 'Opening stock already exists' : 'Add another row'">+</button>
             </td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <div class="invoice-total" style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding:16px 20px;background:#e8eee7;border-left:3px solid #4e866b;color:#254f43">
+    <div class="invoice-total">
       <label for="total-cases">Total Number of Cases</label>
-      <input id="total-cases" type="number" [value]="totalCases" disabled style="width:220px;box-sizing:border-box;padding:9px;border:1px solid #c9cec5;background:#fafaf6;border-radius:3px">
+      <input id="total-cases" type="number" [value]="totalCases" disabled>
     </div>
 
-    <div class="invoice-total" style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding:16px 20px;background:#e8eee7;border-left:3px solid #4e866b;color:#254f43">
+    <div class="invoice-total">
       <label for="invoice-value">Total Invoice Value</label>
-      <input id="invoice-value" type="number" min="0" step="0.01" [(ngModel)]="invoiceValue" placeholder="Enter invoice value" style="width:220px;box-sizing:border-box;padding:9px;border:1px solid #c9cec5;background:#fafaf6;border-radius:3px">
+      <input id="invoice-value" type="number" min="0" step="0.01" [(ngModel)]="invoiceValue" placeholder="Enter invoice value">
     </div>
 
     <div class="actions">

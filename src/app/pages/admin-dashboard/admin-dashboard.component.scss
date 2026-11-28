@@ -15,10 +15,10 @@ button {
 .admin-container {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 28px 24px 48px;
+  padding: 22px 24px 28px;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 16px;
 }
 
 .admin-page-title {
@@ -50,11 +50,11 @@ button {
   border: 1px solid rgba(212, 181, 106, .3);
   border-left: 4px solid var(--vl-champagne);
   border-radius: 8px;
-  padding: 24px 28px;
+  padding: 18px 22px;
   color: var(--vl-white);
   position: relative;
   overflow: hidden;
-  min-height: 132px;
+  min-height: 104px;
   box-shadow: var(--vl-shadow);
 
   &::before {
@@ -77,8 +77,8 @@ button {
 
   .revenue-amount {
     display: block;
-    margin-top: 8px;
-    font-size: 2rem;
+    margin-top: 5px;
+    font-size: 1.7rem;
     font-weight: 700;
     color: var(--vl-champagne-light);
   }
@@ -124,11 +124,11 @@ button {
 
 .menu-item {
   min-width: 0;
-  min-height: 96px;
-  padding: 18px 16px;
+  min-height: 84px;
+  padding: 14px;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   border: 1px solid var(--vl-border);
   border-radius: 8px;
   background: var(--vl-white);
@@ -256,17 +256,17 @@ button {
 }
 
 @media (max-width: 600px) {
-  .admin-container { padding: 14px 14px 28px; gap: 18px; }
+  .admin-container { padding: 14px 14px 20px; gap: 14px; }
   .header { align-items: flex-start; padding: 16px; }
   .brand-lockup { gap: 10px; }
   .brand-mark { width: 40px; height: 40px; }
   .welcome-section h1 { font-size: 1.55rem; }
   .header-subtitle { max-width: 30ch; font-size: .78rem; }
   .admin-identity { display: none; }
-  .revenue-card { min-height: 116px; padding: 18px; }
+  .revenue-card { min-height: 96px; padding: 14px; }
   .revenue-card .revenue-amount { font-size: 1.65rem; }
   .revenue-card .revenue-icon { width: 46px; height: 46px; }
   .section-heading h2 { font-size: 1.35rem; }
   .menu-grid { grid-template-columns: 1fr; gap: 10px; }
-  .menu-item { min-height: 72px; padding: 12px; }
+  .menu-item { min-height: 64px; padding: 10px 12px; }
 }

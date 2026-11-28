@@ -15,7 +15,12 @@ description: "Use when changing environments, Firebase config, deployment, fires
 
 ## How login and roles work
 - Firebase Auth verifies the email and password. The client never compares, creates, or persists a password.
-- Login accepts the user's email and authenticates with `signInWithEmailAndPassword`. It then loads a role/profile from `users/{uid}` or the profile matching the authenticated email. Missing profiles are rejected; roles are never guessed from email text.
+- The login page is a single email/password form; it must not accept a role from the user. `AuthService` authenticates with `signInWithEmailAndPassword`, then loads `users/{uid}` or falls back to the profile matching the authenticated email. Missing profiles and roles outside the existing `Admin | Owner | User` model are rejected; roles are never guessed from email text.
+- The existing role values map to routes as follows: `Admin` -> `/admin`, `Owner` -> `/owner`, and `User` (cashier) -> `/cashier-home`. Do not change the stored cashier role to `Cashier` or introduce new routes when extending login.
+- Login does not write a profile. Do not add a sign-in-time `saveUserProfile` call: it could overwrite existing role or shop assignments. `mapFirebaseUser` preserves profile fields such as `userId` and `shopId` while associating the authenticated Firebase UID.
+- Firebase Auth rejects disabled accounts. The current profile model has no separate active flag; do not infer an active state from the login form or an email address. Missing/invalid profile errors must leave the user unauthenticated.
+- Forgot Password uses Firebase Auth `sendPasswordResetEmail`. The success message is generic ("If an account exists..."); surface Firebase failures without claiming an email was registered.
+- Dashboard routes use the existing `authGuard` and `roleGuard`. These guards prevent ordinary client-side route access but are not a security boundary for Firestore or backend data.
 - Admin shop registration writes shop and user profile records only. It does not create Firebase Auth users or passwords. Provision each account through a trusted Admin SDK backend, or through a controlled Firebase Console process, and use Firebase Auth password-reset emails to let users set their own password.
 - Do not restore `registeredAccounts` as an authentication source. The legacy collection stored plaintext passwords and is excluded from `scripts/migrate-firestore.mjs`.
 - Existing legacy Firestore `registeredAccounts` documents must be deleted separately using an authorized Firebase Admin process/console. Startup removes old `password:*` localStorage keys and strips password fields from the old local registered-account cache, but cannot delete remote Firestore data.

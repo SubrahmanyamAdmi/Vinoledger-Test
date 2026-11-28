@@ -1,8 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TopbarComponent } from '../../shared/topbar/topbar.component';
-import { SidenavComponent } from '../../shared/sidenav/sidenav.component';
 import { BusinessDataService } from '../../services/business-data.service';
 import { AuthService } from '../../services/auth.service';
 import { AppSelectComponent, AppSelectOption } from '../../shared/select/select.component';
@@ -17,7 +15,7 @@ interface CategoryTotal {
 @Component({
   selector: 'app-expense-tracker',
   standalone: true,
-  imports: [CommonModule, FormsModule, TopbarComponent, SidenavComponent, AppSelectComponent],
+  imports: [CommonModule, FormsModule, AppSelectComponent],
   templateUrl: './expense-tracker.component.html',
   styleUrls: ['./expense-tracker.component.scss']
 })

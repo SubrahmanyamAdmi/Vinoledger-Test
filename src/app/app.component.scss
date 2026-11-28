@@ -4,10 +4,12 @@
 
 .app-frame {
 	min-height: 100vh;
+	box-sizing: border-box;
 }
 
 .app-frame.with-owner-header {
-	--app-owner-header-height: 84px;
+	--app-owner-header-height: 72px;
+	--app-route-min-height: calc(100vh - var(--app-owner-header-height));
 	padding-top: var(--app-owner-header-height);
 }
 
@@ -43,13 +45,13 @@
 .admin-sidebar {
 	position: sticky;
 	top: var(--app-owner-header-height, 0px);
-	width: 252px;
+	width: 232px;
 	height: calc(100vh - var(--app-owner-header-height, 0px));
-	flex: 0 0 252px;
-	padding: 22px 14px;
+	flex: 0 0 232px;
+	padding: 18px 12px;
 	display: flex;
 	flex-direction: column;
-	gap: 12px;
+	gap: 8px;
 	background: var(--vl-navy);
 	border-right: 1px solid rgba(212, 181, 106, 0.25);
 	color: var(--vl-white);
@@ -145,7 +147,7 @@
 
 @media (max-width: 900px) {
 	.app-frame.with-owner-header {
-		--app-owner-header-height: 100px;
+		--app-owner-header-height: 92px;
 	}
 
 	.app-frame.with-admin-sidebar,
@@ -159,6 +161,7 @@
 
 	.app-frame.with-mobile-nav {
 		padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+		--app-route-min-height: calc(100dvh - var(--app-owner-header-height, 0px) - 88px - env(safe-area-inset-bottom, 0px));
 	}
 
 	.bottom-tabbar {

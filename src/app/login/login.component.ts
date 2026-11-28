@@ -3,7 +3,6 @@ import { UntypedFormBuilder, UntypedFormGroup, Validators, ReactiveFormsModule }
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../services/auth.service';
-import { UserRole } from '../models/auth.model';
 
 @Component({
   selector: 'app-login',
@@ -17,29 +16,39 @@ export class LoginComponent {
   private auth = inject(AuthService);
   private router = inject(Router);
 
-  selectedRole: 'Admin' | 'Owner' | 'User' = 'Owner';
-
   loginForm: UntypedFormGroup = this.fb.group({
-    email: ['', [Validators.required]],
+    email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required]],
   });
 
   loading = false;
   error = '';
+  resetMessage = '';
+  resetError = '';
   showPassword = false;
-
-  roles = [
-    { value: 'Admin', title: 'Administrator', subtitle: 'Manage customers, shops and users', icon: 'gear' },
-    { value: 'Owner', title: 'Shop Owner', subtitle: 'View sales, stock and accounting', icon: 'building' },
-    { value: 'User', title: 'Cashier', subtitle: 'Record daily sales and transactions', icon: 'cash' },
-  ] as const;
-
-  selectRole(role: 'Admin' | 'Owner' | 'User') {
-    this.selectedRole = role;
-  }
 
   togglePasswordVisibility() {
     this.showPassword = !this.showPassword;
+  }
+
+  async forgotPassword() {
+    const emailControl = this.loginForm.get('email');
+    const email = String(emailControl?.value || '').trim();
+    this.resetMessage = '';
+    this.resetError = '';
+
+    if (!email || emailControl?.invalid) {
+      emailControl?.markAsTouched();
+      this.resetError = 'Enter a valid email address first.';
+      return;
+    }
+
+    try {
+      await this.auth.sendPasswordReset(email);
+      this.resetMessage = 'If an account exists for this email, password reset instructions will be sent.';
+    } catch (error) {
+      this.resetError = this.getErrorMessage(error);
+    }
   }
 
   onSubmit() {
@@ -54,18 +63,34 @@ export class LoginComponent {
     const { email, password } = this.loginForm.value;
 
     this.auth.login({ email, password }).subscribe({
-      next: () => {
-        const role = this.auth.userRole() as UserRole | null;
-        if (role === 'Admin') this.router.navigate(['/admin']);
-        else if (role === 'Owner') this.router.navigate(['/owner']);
-        else if (role === 'User') this.router.navigate(['/cashier-home']);
-        else this.router.navigate(['/unauthorized']);
+      next: ({ user }) => {
+        if (user.role === 'Admin') this.router.navigate(['/admin']);
+        else if (user.role === 'Owner') this.router.navigate(['/owner']);
+        else this.router.navigate(['/cashier-home']);
         this.loading = false;
       },
-      error: () => {
+      error: (error) => {
         this.loading = false;
-        this.error = 'Invalid email or password';
+        this.error = this.getErrorMessage(error);
       },
     });
+  }
+
+  private getErrorMessage(error: unknown): string {
+    const code = error && typeof error === 'object' && 'code' in error
+      ? String((error as { code?: unknown }).code || '')
+      : '';
+
+    if (code === 'auth/user-disabled') {
+      return 'This account is inactive. Contact your administrator.';
+    }
+    if (code === 'auth/invalid-credential' || code === 'auth/invalid-email'
+      || code === 'auth/user-not-found' || code === 'auth/wrong-password') {
+      return 'Invalid email or password.';
+    }
+    if (error instanceof Error) {
+      return error.message;
+    }
+    return 'Unable to sign in. Please try again.';
   }
 }

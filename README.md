@@ -15,6 +15,17 @@ The registration screen writes the shop to `shops/{SHOP_ID}` and owner/cashier p
 
 Login uses Firebase Authentication with the user's email. Shop registration creates profile records only; a trusted administrator must provision each owner/cashier in Firebase Authentication and send a password-reset email before they can sign in. The app never generates or stores account passwords. Legacy `registeredAccounts` records are not used or migrated; delete any old records from each Firebase project and require password resets for affected accounts.
 
+## Current login and responsive shell behavior
+
+- Login is one email/password form; users do not choose a role. `AuthService` authenticates with Firebase, loads `users/{uid}` (falling back to the authenticated email lookup), and rejects missing profiles or roles outside `Admin`, `Owner`, and `User`. `User` is the existing cashier role; it is not stored as `Cashier`.
+- Successful login routes Admin to `/admin`, Owner to `/owner`, and User/Cashier to `/cashier-home`. Existing `authGuard` and `roleGuard` checks remain in place. These are client-side checks, not backend authorization.
+- Firebase Auth rejects disabled accounts. There is no separate active flag in the current user profile model. The Forgot Password action calls Firebase Auth's password-reset API and uses a non-enumerating success message.
+- Login does not write or update the user profile. Preserve existing profile fields such as `userId`, `shopId`, and application-specific scope assignments; never accept them from login input. Shop registration retains its existing profile-writing behavior.
+- The shared app shell sizes routed content around its fixed header and mobile navigation using `--app-route-min-height` in `src/app/app.component.scss` and `src/styles.scss`. Preserve natural scrolling for long pages; do not compensate with hidden overflow or duplicated mobile-navigation spacing.
+- Main implementation: `src/app/login/`, `src/app/services/auth.service.ts`, `src/app/models/auth.model.ts`, `src/app/guards/`, `src/app/app.component.scss`, `src/app/shared/app-header/`, and `src/styles.scss`.
+
+The Firestore rules in this repository are still open (`allow read, write: if true`). Do not treat route guards or hidden navigation as data security. Server-side role and shop authorization, trusted account provisioning, and rules hardening remain required before production. This UI/login work did not change Firebase configuration, rules, or remote data. See [the auth/security implementation guidance](.github/instructions/environments-auth-security.instructions.md) and [the page design system](.github/instructions/page-design-system.instructions.md) before extending these flows.
+
 ## MRP catalog model
 
 The global MRP catalog uses one Firestore document per stable product-size key:

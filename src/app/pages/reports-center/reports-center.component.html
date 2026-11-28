@@ -1,18 +1,4 @@
 <div class="reports-shell">
-  <header *ngIf="auth.currentUser()?.role !== 'Owner'" class="topbar">
-    <div class="header-left">
-      <button type="button" class="app-back-btn" aria-label="Go back" (click)="goBack()">
-        <app-icon name="chevron-left"></app-icon>
-        <span>Back</span>
-      </button>
-      <h2>Reports</h2>
-    </div>
-    <button class="app-logout-btn" type="button" (click)="logout()" aria-label="Logout">
-      <app-icon name="logout"></app-icon>
-      <span>Logout</span>
-    </button>
-  </header>
-
   <main class="content-wrap vl-page-content">
     <section class="owner-page-intro">
       <p class="eyebrow">Business performance</p>

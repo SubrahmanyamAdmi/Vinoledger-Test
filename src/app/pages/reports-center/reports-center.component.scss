@@ -17,35 +17,10 @@
   background: linear-gradient(180deg, var(--vl-ivory) 0%, #f4efe6 100%);
 }
 
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 18px 28px;
-  background: var(--vl-navy);
-  color: var(--vl-white);
-  box-shadow: 0 8px 24px rgba(11, 27, 51, 0.12);
-}
-
-.header-left {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.topbar h2 {
-  margin: 0;
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(1.5rem, 3vw, 2.3rem);
-  letter-spacing: -0.03em;
-  color: var(--vl-white);
-}
-
 .content-wrap {
   width: min(100%, 1120px);
   margin: 0 auto;
-  padding: 24px 20px 84px;
+  padding: 20px 20px 24px;
 }
 
 .period-panel,
@@ -53,8 +28,8 @@
 .top-brands-panel,
 .stock-status-panel,
 .stock-table-panel {
-  margin-bottom: 24px;
-  padding: 20px;
+  margin-bottom: 16px;
+  padding: 16px;
   border: 1px solid var(--vl-border);
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.84);
@@ -113,16 +88,16 @@
 .summary-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(180px, 1fr));
-  gap: 18px;
-  margin-bottom: 24px;
+  gap: 14px;
+  margin-bottom: 16px;
 }
 
 .summary-card {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  min-height: 110px;
-  padding: 18px 20px;
+  min-height: 88px;
+  padding: 14px 16px;
   border-radius: 18px;
   border: 1px solid var(--vl-border);
   box-shadow: var(--vl-shadow);
@@ -253,14 +228,14 @@
 .split-grid {
   display: grid;
   grid-template-columns: 1.3fr 0.7fr;
-  gap: 18px;
-  margin-bottom: 24px;
+  gap: 14px;
+  margin-bottom: 16px;
 }
 
 .brand-bars {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
 .brand-bar-row {
@@ -397,9 +372,19 @@
 }
 
 @media (max-width: 640px) {
-  .topbar {
-    padding: 14px 16px;
+  .content-wrap {
+    padding: 16px 14px 20px;
   }
+
+  .period-panel,
+  .chart-panel,
+  .top-brands-panel,
+  .stock-status-panel,
+  .stock-table-panel {
+    padding: 14px;
+  }
+
+
 
   .date-row {
     grid-template-columns: 1fr;

@@ -10,6 +10,12 @@ body {
   color: var(--vl-text-primary);
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 :root {
   /* VinoLedger Corporate Premium */
   --vl-navy: #0B1B33;
@@ -195,7 +201,7 @@ body {
 }
 
 .owner-page-intro {
-  margin: 0 0 22px;
+  margin: 0 0 18px;
 }
 
 .owner-page-intro .eyebrow {
@@ -222,6 +228,11 @@ body {
   letter-spacing: 0 !important;
 }
 
+.app-frame.with-owner-header .route-content > router-outlet + *,
+.app-frame.with-owner-header .route-content > router-outlet + * > :first-child {
+  min-height: var(--app-route-min-height, calc(100vh - var(--app-owner-header-height, 0px))) !important;
+}
+
 .route-content > app-sheet-date > .shell {
   width: min(calc(100% - 40px), 1180px) !important;
   margin-inline: auto !important;
@@ -246,7 +257,7 @@ body {
 
 .owner-page-intro p {
   max-width: 640px;
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   color: var(--vl-text-secondary);
   font: 400 0.94rem/1.55 'Inter', sans-serif;
 }
@@ -260,6 +271,11 @@ body {
 @media (max-width: 900px) {
   .vl-page-content {
     width: min(calc(100% - 28px), var(--vl-page-content-max-width, 1180px)) !important;
+  }
+
+  .app-frame.with-mobile-nav .route-content > router-outlet + *,
+  .app-frame.with-mobile-nav .route-content > router-outlet + * > :first-child {
+    min-height: var(--app-route-min-height, calc(100dvh - var(--app-owner-header-height, 0px) - 88px - env(safe-area-inset-bottom, 0px))) !important;
   }
   .route-content > app-sheet-date > .shell {
     width: min(calc(100% - 28px), 1180px) !important;

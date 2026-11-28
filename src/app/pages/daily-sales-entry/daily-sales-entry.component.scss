@@ -71,7 +71,7 @@
 .content {
   width: min(1180px, calc(100% - 40px));
   margin: auto;
-  padding: 48px 0;
+  padding: 20px 0;
 }
 
 .eyebrow {
@@ -89,7 +89,7 @@ h1 {
 
 .meta {
   display: flex;
-  gap: 28px;
+  gap: 16px;
   color: var(--vl-text-secondary);
   font-size: .7rem;
   letter-spacing: .1em;
